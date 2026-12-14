@@ -31,7 +31,7 @@ class LoadImageBase64(io.ComfyNode):
 
     @classmethod
     def execute(cls, image: str):  # type: ignore
-        _strip_prefix(image, "data:image/png;base64,")
+        image = _strip_prefix(image, "data:image/png;base64,")
         imgdata = base64.b64decode(image)
         img = Image.open(BytesIO(imgdata))
 
@@ -61,7 +61,7 @@ class LoadMaskBase64(io.ComfyNode):
 
     @classmethod
     def execute(cls, mask: str):  # type: ignore
-        _strip_prefix(mask, "data:image/png;base64,")
+        mask = _strip_prefix(mask, "data:image/png;base64,")
         imgdata = base64.b64decode(mask)
         img = Image.open(BytesIO(imgdata))
         img = np.array(img).astype(np.float32) / 255.0
